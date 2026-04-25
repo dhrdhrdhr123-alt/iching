@@ -436,6 +436,25 @@
     font-size: 12px;
   }
 
+  .no-change-note {
+    text-align: center;
+    margin: 24px 0 8px;
+    width: 100%;
+  }
+  .no-change-note .dots {
+    display: block;
+    color: var(--gold);
+    letter-spacing: 0.5em;
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+  .no-change-note .no-change-text {
+    font-size: 13px;
+    color: var(--ink-mute);
+    letter-spacing: 0.3em;
+    padding-left: 0.3em;
+  }
+
   .reset-btn {
     margin-top: 36px;
     padding: 12px 36px;
@@ -525,6 +544,10 @@
       <span class="arrow-label">动爻所变 · 变卦</span>
     </div>
     <div class="hex-card" id="changedCard" style="display:none;"></div>
+    <div class="no-change-note" id="noChangeNote" style="display:none;">
+      <span class="dots">···</span>
+      <div class="no-change-text">六爻安定 · 无 动 爻 · 不 变</div>
+    </div>
     <button class="reset-btn" id="resetBtn">重 新 起 卦</button>
   </section>
 
@@ -626,6 +649,7 @@ const $hexDisp    = document.getElementById('hexagramDisplay');
 const $primary    = document.getElementById('primaryCard');
 const $changeArr  = document.getElementById('changingArrow');
 const $changed    = document.getElementById('changedCard');
+const $noChange   = document.getElementById('noChangeNote');
 const $resetBtn   = document.getElementById('resetBtn');
 
 /* ===========================================================
@@ -744,9 +768,11 @@ function showResult() {
     renderCard($changed, yaos, true);
     $changeArr.style.display = 'block';
     $changed.style.display = 'block';
+    $noChange.style.display = 'none';
   } else {
     $changeArr.style.display = 'none';
     $changed.style.display = 'none';
+    $noChange.style.display = 'block';
   }
 
   $result.style.display = 'flex';
